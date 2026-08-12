@@ -1,0 +1,94 @@
+{
+  "name": "quick-preview",
+  "displayName": "Quick Preview",
+  "description": "Quickly preview webpages, PDFs, and images in an editor tab",
+  "version": "0.1.0",
+  "publisher": "meriton",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/meriton/vscode-quick-preview.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onUri",
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "quickPreview.pdf",
+        "displayName": "Quick Preview PDF",
+        "selector": [
+          {
+            "filenamePattern": "*.pdf"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "quickPreview.previewFile",
+        "title": "Quick Preview",
+        "category": "Quick Preview"
+      },
+      {
+        "command": "quickPreview.previewUrl",
+        "title": "Preview URL or Path…",
+        "category": "Quick Preview"
+      },
+      {
+        "command": "quickPreview.previewCursor",
+        "title": "Preview Link Under Cursor",
+        "category": "Quick Preview"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "quickPreview.previewFile",
+          "group": "navigation@10",
+          "when": "resourceExtname =~ /\\.(pdf|png|jpe?g|gif|webp|svg|bmp|ico|avif|html?)$/i"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "quickPreview.previewCursor",
+          "group": "navigation@10",
+          "when": "editorTextFocus"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "quickPreview.previewFile",
+        "key": "ctrl+alt+p",
+        "mac": "cmd+alt+p"
+      },
+      {
+        "command": "quickPreview.previewCursor",
+        "key": "ctrl+alt+shift+p",
+        "mac": "cmd+alt+shift+p",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./ && npm run copy-pdfjs",
+    "copy-pdfjs": "node scripts/copy-pdfjs.js",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "pdfjs-dist": "^4.10.38",
+    "typescript": "^5.4.0"
+  }
+}
